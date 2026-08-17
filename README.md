@@ -94,6 +94,12 @@ partagés tels quels entre plusieurs déploiements.
 
 ## Identifiants et accès (jury / évaluation)
 
+- **URL publique** : https://sentinelle-fraternelle.onrender.com/ — déploiement
+  de démonstration hébergé sur le plan gratuit Render, en complément du
+  déploiement local documenté dans ce README (partie VIII.6 du mémoire). Le
+  service se met en veille après 15 minutes d'inactivité ; la première
+  requête qui le réveille peut prendre jusqu'à 50 secondes.
+- **Dépôt Git** (facultatif) : https://github.com/Yombo-collab/sentinelle_fraternelle/tree/main
 - **Accès administrateur (Espace Encadrant)** : mot de passe de test
   `sentinelle` (voir ci-dessus). Aucun autre compte ni identifiant de
   connexion n'existe côté « Parcours personnel », qui ne demande aucune
@@ -102,40 +108,31 @@ partagés tels quels entre plusieurs déploiements.
 - **Base de données locale** : SQLite, fichier `db/compteurs.db`, sans
   serveur ni identifiants réseau (par nature, un fichier SQLite local ne
   requiert pas d'authentification). Pour l'inspecter directement :
-  ```bash
+```bash
   sqlite3 db/compteurs.db
   sqlite> .tables
   sqlite> SELECT * FROM compteur_usage;
-  ```
+```
   Le schéma est documenté dans `db/schema_compteurs.sql` et en annexe C du
   mémoire. Le fichier `data/sentinelle_fraternelle_dump.sql` fourni dans
   l'archive contient le dump SQL du jeu de données d'entraînement nettoyé.
-- **Compatibilité navigateurs** : l'application a été développée et testée
-  au fil du projet sous Chrome. Une vérification croisée sur au moins un
-  second navigateur (Firefox, Safari ou Edge) reste à consigner avant la
-  remise finale — voir la liste des vérifications manuelles ci-dessous.
+- **Compatibilité navigateurs** : l'application a été développée sous Chrome
+  et vérifiée également sous Safari, sans anomalie constatée sur le
+  parcours personnel ni sur l'Espace Encadrant.
 
 ## Exposer une démonstration accessible au jury
 
 L'application est conçue pour un déploiement local (partie VIII.1 du
 mémoire), cohérent avec les exigences de cybersécurité de défense du SEO.
-Pour autant, si une URL temporaire accessible au jury est souhaitée en plus
-de la démonstration en direct pendant la soutenance, la solution la plus
-simple consiste à exposer le port local via un tunnel, par exemple avec
-[ngrok](https://ngrok.com/) :
+L'URL publique ci-dessus (hébergement Render gratuit) sert uniquement de
+vitrine de démonstration pour l'évaluation à distance ; elle n'a pas
+vocation à remplacer l'hébergement sécurisé prévu pour un déploiement réel
+(Artémis IA, partie VIII.1). Elle peut être complétée, si besoin, par un
+lancement en local pendant la soutenance :
 
 ```bash
-python app.py                 # dans un premier terminal
-ngrok http 5000                # dans un second terminal, après installation de ngrok
+python app.py                 # accessible ensuite sur http://localhost:5000
 ```
-
-`ngrok` affiche alors une URL publique temporaire (https://xxxxx.ngrok-free.app)
-qui redirige vers l'application tournant en local. Cette URL n'est valable
-que le temps où les deux commandes tournent sur la machine ; elle est donc à
-générer juste avant la démonstration, pas à l'avance. Cette solution n'a pas
-vocation à remplacer l'hébergement sécurisé prévu pour un déploiement réel
-(Artémis IA, partie VIII.1) : elle sert uniquement de vitrine temporaire pour
-l'évaluation.
 
 ## Notifications par mail
 
