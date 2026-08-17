@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Espace Encadrant{% endblock %}
+{% block content %}
+  <div class="admin-panel">
+    <h2>Configuration de l'installation</h2>
+    <p class="sub">Modifiable à tout moment. Ces paramètres ne servent qu'au routage des notifications, aucune autre donnée n'est accessible à l'algorithme.</p>
+
+    <form method="post" action="{{ url_for('admin_config') }}">
+      <div class="field-group">
+        <label for="entite">Entité d'affectation</label>
+        <select id="entite" name="entite">
+          {% for groupe, entites in entites_disponibles.items() %}
+          <optgroup label="{{ groupe }}">
+            {% for e in entites %}
+            <option value="{{ e }}" {% if e == cfg.entite %}selected{% endif %}>{{ e }}</option>
+            {% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="email_n1">Adresse mail du N+1 destinataire</label>
+        <input type="email" id="email_n1" name="email_n1" value="{{ cfg.email_n1 }}">
+      </div>
+      <div class="field-group">
+        <label for="email_n1_secondaire">Seconde adresse destinataire (facultatif)</label>
+        <input type="email" id="email_n1_secondaire" name="email_n1_secondaire" value="{{ cfg.email_n1_secondaire or '' }}" placeholder="ex. binôme d'encadrement, remplaçant...">
+      </div>
+      <button class="btn-secondary" type="submit">Enregistrer les modifications</button>
+      {% if enregistre %}<div class="saved-msg">Paramètres enregistrés.</div>{% endif %}
+    </form>
+
+    <form method="post" action="{{ url_for('admin_password') }}" style="margin-top:22px;">
+      <div class="field-group">
+        <label for="nouveau_mot_de_passe">Changer le mot de passe administrateur</label>
+        <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" placeholder="Nouveau mot de passe">
+      </div>
+      <button class="btn-secondary" type="submit">Mettre à jour le mot de passe</button>
+      {% if mot_de_passe_change %}<div class="saved-msg">Mot de passe mis à jour.</div>{% endif %}
+    </form>
+
+    <div class="mail-preview">
+      <div class="mail-line"><strong>{% if dashboard.est_exemple %}Aperçu (exemple) de la notification reçue par le N+1 :{% else %}Dernière notification réellement envoyée au N+1 :{% endif %}</strong></div>
+      <div class="mail-line">Destinataire(s) : {{ cfg.email_n1 }}{% if cfg.email_n1_secondaire %}, {{ cfg.email_n1_secondaire }}{% endif %}</div>
+      <div class="mail-line">Objet : Météo du moment — Réf. anonyme {{ dashboard.reference }}</div>
+      <div class="mail-line">Météo transmise : {{ dashboard.nom }} (niveau {{ dashboard.niveau }}/5)</div>
+      <img src="{{ url_for('apercu_jauge') }}" alt="Aperçu de la jauge intégrée au mail" style="display:block;max-width:340px;width:100%;height:auto;margin:10px 0;">
+      <div class="mail-line">Aucune donnée individuelle jointe. Ce message n'est pas conservé après envoi.</div>
+      <div class="mail-line" style="margin-top:6px;">Mode d'envoi actuel : {{ mode_notification }}</div>
+      {% if mode_notification.startswith('dry-run') %}
+      <div class="mail-line" style="color:var(--crit);">Aucun serveur SMTP n'est configuré : ce message n'est ni envoyé ni reçu, seulement journalisé dans notifications.log. Voir README.md pour activer un envoi réel.</div>
+      {% endif %}
+    </div>
+
+    <p style="font-size:11px;color:var(--texte-clair);margin-top:14px;">
+      Passations comptabilisées pour cette entité : {{ total_entite }} · Toutes entités confondues : {{ total_global }}
+    </p>
+    <form method="post" action="{{ url_for('admin_logout') }}" style="margin-top:10px;">
+      <button class="btn-ghost" type="submit">Se déconnecter</button>
+    </form>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-head">
+      <div>
+        <h3>Dernière météo transmise</h3>
+        <div class="dash-meta">{{ dashboard.meta }}</div>
+      </div>
+      <span class="badge-anon">Identité non exposée</span>
+    </div>
+
+    <div class="gauge-row">
+      <div class="gauge-labels">
+        <div class="level-name" style="color:{{ dashboard.couleur }};">{{ dashboard.nom }}</div>
+        <div class="gauge-dots">
+          {% for i in range(1, 6) %}
+            <div class="dot {% if i <= dashboard.niveau %}filled{% endif %}"></div>
+          {% endfor %}
+          <span class="niveau-txt">Niveau {{ dashboard.niveau }}/5</span>
+        </div>
+        <div class="level-desc">{{ dashboard.description }}</div>
+      </div>
+      <div class="gauge-track">
+        <div class="gauge-scale">
+          <span style="background:var(--low)"></span>
+          <span style="background:var(--watch)"></span>
+          <span style="background:var(--mod)"></span>
+          <span style="background:var(--high)"></span>
+          <span style="background:var(--crit)"></span>
+        </div>
+        <div class="gauge-cursor" style="margin-left:{{ dashboard.composite_pct }}%;"></div>
+        <div class="gauge-marks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+      </div>
+    </div>
+
+    {% if dashboard.est_exemple %}
+    <div class="subscores">
+      <p class="dash-meta" style="margin:0 0 8px;">Détail par dimension (exemple de démonstration, à titre pédagogique) :</p>
+      {% for label, valeur in dashboard.scores.items() %}
+      <div class="subscore-row">
+        <div class="subscore-label"><span>{{ label }}</span><span>{{ valeur }}/100</span></div>
+        <div class="subscore-track"><div class="subscore-fill" style="width:{{ valeur }}%"></div></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="dash-meta" style="margin:0 0 18px;">
+      Le détail par dimension (/100) n'est volontairement pas affiché pour une passation réelle :
+      conformément à l'article 3 de la charte éthique et à l'engagement pris auprès du personnel
+      (« seule votre météo du moment est transmise à votre N+1 »), seule la météo agrégée figure
+      ici, exactement comme dans la notification effectivement envoyée.
+    </p>
+    {% endif %}
+
+    <div class="reco-box">
+      <h4>Recommandation générée</h4>
+      <p>{{ dashboard.description }} Ce dispositif est une aide à la vigilance : il ne se substitue pas à votre jugement et n'a pas de valeur de diagnostic médical.</p>
+    </div>
+  </div>
+{% endblock %}

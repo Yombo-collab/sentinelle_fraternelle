@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Un instant Sentinelle — Test{% endblock %}
+{% block content %}
+  <div class="test-box">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="word-display" id="word-display">—</div>
+    <div class="choice-row">
+      <button class="choice-btn" onclick="repondre('MOI')">
+        <span class="key-badge">A</span>
+        <span class="choice-lbl">MOI</span>
+      </button>
+      <button class="choice-btn" onclick="repondre('AUTRES')">
+        <span class="key-badge">P</span>
+        <span class="choice-lbl">LES AUTRES</span>
+      </button>
+    </div>
+    <div class="test-hint" id="test-hint">Utilisez les touches A / P du clavier, ou cliquez directement sur une case.</div>
+  </div>
+
+  <script>
+    const MOTS = {{ mots_json | safe }};
+  </script>
+  <script src="{{ url_for('static', filename='js/test.js') }}"></script>
+{% endblock %}

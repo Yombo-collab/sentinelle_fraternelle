@@ -1,0 +1,201 @@
+:root {
+  --bleu-fonce: #10233D;
+  --bleu: #16304F;
+  --bleu-clair: #2F8F8A;
+  --bleu-pale: #C7E2E0;
+  --bleu-tres-pale: #E6F3F2;
+  --vert: #3FA96A;
+  --vert-clair: #E7F5EC;
+  --amb: #E0A52C;
+  --texte: #1B2733;
+  --texte-clair: #6B7A89;
+  --blanc: #FFFFFF;
+  --fond: #F5F7F9;
+  --low: #3FA96A;
+  --watch: #8BB43F;
+  --mod: #E0A52C;
+  --high: #E0752C;
+  --crit: #C94444;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+/* Largeur fluide : le conteneur occupe 96% de la largeur de la fenetre en
+   permanence, sans plafond en pixels — il n'y a donc plus de marges mortes
+   qui grandissent avec la taille de l'ecran, quelle que soit la resolution. */
+.app {
+  width: 96vw;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 56px) 0 clamp(40px, 6vh, 100px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+/* Le contenu (tout ce qui suit l'en-tete) occupe le reste de la hauteur
+   disponible et se centre verticalement dedans, plutot que de s'empiler en
+   haut de page en laissant un grand vide en dessous sur un ecran haut : sur
+   une page courte (accueil, test, confirmation), l'espace inoccupe se
+   repartit desormais au-dessus ET en dessous du contenu. Sur une page plus
+   longue que l'ecran (Espace Encadrant avec beaucoup de contenu), ce
+   centrage n'a simplement aucun effet visible : le contenu depasse la
+   hauteur du conteneur flex comme il l'aurait fait en flux normal. */
+.page-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* Empilement des cartes sur petit ecran (mobile) plutot que 3 colonnes
+   compressees. */
+@media (max-width: 620px) {
+  .cards { grid-template-columns: 1fr !important; }
+  header.topbar { flex-wrap: wrap; gap: 12px; }
+}
+header.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu-clair));
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-mark svg { width: 18px; height: 18px; }
+.brand-name { font-weight: 600; font-size: 15px; color: var(--bleu-fonce); }
+.brand-sub { font-size: 11px; color: var(--texte-clair); }
+nav.tabs { display: flex; gap: 6px; }
+nav.tabs a {
+  border: none; background: var(--bleu-tres-pale); padding: 7px 14px; border-radius: 8px;
+  font-size: 13px; cursor: pointer; color: var(--bleu-fonce); font-family: inherit;
+  text-decoration: none; font-weight: 600;
+}
+
+/* Echelle fluide : les tailles suivent a la fois la largeur et la hauteur de
+   la fenetre (vw + vh dans les clamp()), pour que l'interface occupe
+   davantage l'ecran en HAUTEUR sur un grand moniteur — pas seulement en
+   largeur, qui etait deja traitee par .app plus haut. */
+.hero { text-align: center; margin-bottom: clamp(28px, 4vh, 76px); }
+.hero h1 { font-size: clamp(22px, 1vw + 1.3vh, 46px); color: var(--bleu-fonce); margin: 0 0 10px; }
+.hero p { color: var(--texte-clair); font-size: clamp(14px, 0.4vw + 0.7vh, 21px); margin: 0; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.4vw, 26px); margin: clamp(24px, 3vh, 56px) 0 clamp(26px, 3.5vh, 60px); }
+.flip-card { perspective: 900px; height: clamp(150px, 26vh, 380px); cursor: pointer; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+  border-radius: 12px; padding: clamp(14px, 2vh, 40px); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+}
+.flip-front { background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu)); color: var(--blanc); }
+.flip-front svg { width: clamp(26px, 3vh, 54px); height: clamp(26px, 3vh, 54px); margin-bottom: clamp(8px, 1.2vh, 20px); }
+.flip-front span { font-size: clamp(13px, 0.4vw + 0.6vh, 22px); font-weight: 600; }
+/* Le contenu texte de .flip-back est regroupe dans un <p> unique plutot que
+   laisse en enfants directs melanges (texte + <strong> + <br>) : un
+   conteneur flex dont les enfants directs sont un melange de texte et
+   d'elements en ligne cree un item flex anonyme PAR fragment de texte
+   contigu, ce qui centrait chaque bout de phrase independamment (un simple
+   "," ou "." se retrouvait seul sur sa propre ligne). Un unique enfant <p>
+   supprime ce probleme : c'est desormais lui l'unique item flex, et les
+   sauts de ligne suivent exactement les <br> du gabarit. */
+.flip-back { background: var(--bleu-tres-pale); color: var(--bleu-fonce); transform: rotateY(180deg); }
+.flip-back p { margin: 0; font-size: clamp(13px, 0.35vw + 0.55vh, 20px); line-height: 1.7; }
+.flip-back p strong { font-weight: 700; }
+
+.btn-primary {
+  display: block; width: 100%; padding: clamp(14px, 2.2vh, 32px); background: var(--bleu-fonce); color: var(--blanc);
+  border: none; border-radius: 10px; font-size: clamp(15px, 0.4vw + 0.6vh, 21px); font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+.btn-primary:hover { box-shadow: 0 4px 14px rgba(16,35,61,0.25); transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-block; padding: 10px 18px; background: var(--blanc); color: var(--bleu-fonce);
+  border: 1px solid var(--bleu-pale); border-radius: 10px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+}
+.btn-secondary:hover { background: var(--bleu-tres-pale); }
+.btn-ghost {
+  display: inline-block; padding: 10px 4px; background: transparent; color: var(--bleu-fonce);
+  border: none; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  text-decoration: underline;
+}
+
+.test-box { background: var(--blanc); border-radius: 16px; padding: clamp(40px, 6vh, 90px) clamp(24px, 3vw, 60px); text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.progress-track { height: 5px; background: var(--bleu-tres-pale); border-radius: 3px; overflow: hidden; margin-bottom: clamp(26px, 3.5vh, 48px); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--bleu-clair), var(--bleu-fonce)); width: 0%; transition: width 0.25s; }
+.word-display { font-size: clamp(34px, 1.6vw + 2.4vh, 64px); font-weight: 700; letter-spacing: 1px; color: var(--bleu-fonce); min-height: 50px; margin-bottom: clamp(34px, 4.5vh, 64px); }
+.choice-row { display: flex; gap: clamp(14px, 1.6vw, 28px); justify-content: center; }
+.choice-btn {
+  flex: 1; max-width: 260px; padding: clamp(18px, 2.6vh, 34px) 10px; border-radius: 12px; border: 2px solid var(--bleu-pale);
+  background: var(--fond); cursor: pointer; font-family: inherit; display: flex; flex-direction: column;
+  align-items: center; gap: 7px;
+}
+.choice-btn:hover { border-color: var(--bleu-clair); background: var(--bleu-tres-pale); }
+.key-badge { display: inline-block; background: var(--bleu-fonce); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+.choice-lbl { font-size: clamp(14px, 0.4vw + 0.5vh, 18px); font-weight: 600; color: var(--bleu-fonce); }
+.test-hint { margin-top: 20px; font-size: 12px; color: var(--texte-clair); }
+
+.confirm-box { background: var(--blanc); border-radius: 16px; padding: clamp(44px, 6vh, 90px) clamp(26px, 3vw, 60px); text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.confirm-check { width: 52px; height: 52px; border-radius: 50%; background: var(--bleu-tres-pale); color: var(--bleu-clair); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 24px; }
+.confirm-box h3 { margin: 0 0 8px; color: var(--bleu-fonce); font-size: clamp(18px, 0.6vw + 0.8vh, 26px); }
+.confirm-box p { color: var(--texte-clair); font-size: clamp(13.5px, 0.4vw + 0.5vh, 17px); max-width: 480px; margin: 0 auto 22px; line-height: 1.6; }
+
+.admin-lock { background: var(--blanc); border-radius: 16px; padding: 40px 28px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.admin-lock svg { width: 30px; height: 30px; color: var(--bleu-clair); margin-bottom: 10px; }
+.field-group { margin: 14px 0; text-align: left; }
+.field-group label { display: block; font-size: 12px; color: var(--texte-clair); margin-bottom: 5px; }
+.field-group input, .field-group select {
+  width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--bleu-pale);
+  font-size: 14px; font-family: inherit; background: var(--fond);
+}
+.admin-panel { background: var(--blanc); border-radius: 16px; padding: 26px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.admin-panel h2 { font-size: 16px; color: var(--bleu-fonce); margin: 0 0 4px; }
+.admin-panel .sub { font-size: 12px; color: var(--texte-clair); margin: 0 0 18px; }
+.saved-msg { font-size: 12px; color: var(--vert); margin-top: 10px; }
+.error-msg { font-size: 12px; color: var(--crit); margin-top: 8px; min-height: 14px; }
+
+.mail-preview { border: 1px dashed var(--bleu-pale); border-radius: 10px; padding: 14px 16px; margin-top: 18px; font-size: 12px; color: var(--texte-clair); }
+.mail-preview .mail-line { margin: 3px 0; }
+.mail-preview strong { color: var(--texte); }
+
+.dash-card { background: var(--blanc); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-top: 18px; }
+.dash-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+.dash-head h3 { margin: 0 0 4px; font-size: 15px; color: var(--bleu-fonce); }
+.dash-meta { font-size: 11.5px; color: var(--texte-clair); }
+.badge-anon { font-size: 10.5px; background: var(--bleu-tres-pale); color: var(--texte-clair); padding: 4px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+
+.gauge-row { display: flex; gap: 24px; align-items: center; padding: 16px 0 20px; border-bottom: 1px solid var(--bleu-pale); margin-bottom: 20px; flex-wrap: wrap; }
+.gauge-labels { flex: 1; min-width: 200px; }
+.gauge-labels .level-name { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.gauge-labels .level-desc { font-size: 12.5px; color: var(--texte-clair); max-width: 340px; line-height: 1.5; }
+.gauge-dots { display: flex; gap: 5px; margin: 6px 0 4px; align-items: center; }
+.gauge-dots .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--texte-clair); }
+.gauge-dots .dot.filled { background: var(--bleu-fonce); border-color: var(--bleu-fonce); }
+.gauge-dots span.niveau-txt { font-size: 11px; color: var(--texte-clair); margin-left: 6px; }
+.gauge-track { flex: 1; min-width: 240px; }
+.gauge-scale { display: flex; height: 12px; border-radius: 99px; overflow: hidden; }
+.gauge-scale span { flex: 1; }
+.gauge-marks { display: flex; justify-content: space-between; font-size: 10px; color: var(--texte-clair); margin-top: 6px; }
+.gauge-cursor { position: relative; height: 0; }
+.gauge-cursor::after {
+  content: ''; position: absolute; top: -18px; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--bleu-fonce);
+  transform: translateX(-6px);
+}
+
+.subscores { display: grid; gap: 10px; margin-bottom: 18px; }
+.subscore-row { background: var(--fond); border-radius: 10px; padding: 10px 14px; }
+.subscore-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: var(--texte); }
+.subscore-track { height: 6px; background: var(--bleu-tres-pale); border-radius: 4px; overflow: hidden; }
+.subscore-fill { height: 100%; background: var(--bleu-clair); border-radius: 4px; }
+
+.reco-box { background: var(--bleu-tres-pale); border-radius: 10px; padding: 14px 16px; }
+.reco-box h4 { margin: 0 0 4px; font-size: 12.5px; color: var(--bleu-fonce); }
+.reco-box p { margin: 0; font-size: 12px; color: #33555A; line-height: 1.5; }

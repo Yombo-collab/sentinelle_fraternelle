@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Espace Encadrant{% endblock %}
+{% block content %}
+  <div class="admin-lock">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <h2 style="font-size:16px;color:var(--bleu-fonce);margin:0 0 4px;">Espace Encadrant protégé</h2>
+    <p style="font-size:12.5px;color:var(--texte-clair);margin:0 0 18px;">Saisissez le mot de passe administrateur défini à l'installation.</p>
+    <form method="post" action="{{ url_for('admin_login') }}">
+      <div class="field-group">
+        <label for="mot_de_passe">Mot de passe</label>
+        <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="Mot de passe administrateur" autofocus>
+      </div>
+      {% if erreur %}<div class="error-msg">{{ erreur }}</div>{% endif %}
+      <button class="btn-primary" type="submit">Déverrouiller</button>
+    </form>
+    <p style="font-size:11px;color:var(--texte-clair);margin-top:14px;">Mot de passe par défaut à la première installation : <code>sentinelle</code> — à changer immédiatement.</p>
+  </div>
+{% endblock %}

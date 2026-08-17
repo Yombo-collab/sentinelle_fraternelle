@@ -1,0 +1,35 @@
+{
+  "description": "Dictionnaire de mots pour la tache de classification implicite - Sentinelle Fraternelle. 30 mots par dimension (120 au total), repartis en mots associes/opposes x explicites/implicites. Tirage aleatoire de 5 mots par dimension par session (3 associes + 2 opposes), soit 20 mots par passation.",
+  "dimensions": {
+    "anxiete_hypervigilance": {
+      "associes_explicites": ["NERVEUX", "ALERTE", "TENDU", "ANXIEUX", "CRISPE", "INQUIET", "SUR-LE-QUI-VIVE", "VIGILANT"],
+      "associes_implicites": ["RADAR", "GUETTEUR", "CORDE", "FIL", "HERISSON", "SIRENE", "EPINE"],
+      "opposes_explicites": ["SEREIN", "DETENDU", "CALME", "PAISIBLE", "TRANQUILLE", "RELACHE", "POSE", "APAISE"],
+      "opposes_implicites": ["PLUME", "COTON", "VELOURS", "HAMAC", "BERCEAU", "LAC", "DUNE"]
+    },
+    "epuisement_emoussement": {
+      "associes_explicites": ["EPUISE", "VIDE", "DETACHE", "INDIFFERENT", "LASSE", "ETEINT", "USE", "BLASE"],
+      "associes_implicites": ["PIERRE", "CENDRE", "ROBOT", "ECORCE", "OMBRE", "MARIONNETTE", "COQUILLE"],
+      "opposes_explicites": ["ENERGIQUE", "ENGAGE", "VIVANT", "DYNAMIQUE", "MOTIVE", "ENTHOUSIASTE", "ACTIF", "TONIQUE"],
+      "opposes_implicites": ["PAPILLON", "ETINCELLE", "FLAMME", "RESSORT", "SOURCE", "GRAINE", "FEU"]
+    },
+    "alteration_sommeil": {
+      "associes_explicites": ["INSOMNIE", "CAUCHEMAR", "REVEILS", "VEILLE", "NOCTURNE", "TROUBLE", "HACHE", "LOURD"],
+      "associes_implicites": ["HIBOU", "PENDULE", "LABYRINTHE", "NAUFRAGE", "GOUFFRE", "SABLIER", "VEILLEUSE"],
+      "opposes_explicites": ["REPOSE", "PROFOND", "REGENERE", "RECUPERE", "RELAXE", "RESSOURCE", "LEGER", "FRAIS"],
+      "opposes_implicites": ["BERCEUSE", "DUVET", "MAREE", "COCON", "ANCRE", "NID", "EDREDON"]
+    },
+    "signal_global_sspt": {
+      "associes_explicites": ["EFFRAYE", "REVIVRE", "EVITEMENT", "SURSAUT", "ALARME", "ENVAHI", "IMPUISSANT", "DEBORDE"],
+      "associes_implicites": ["BOUCLIER", "MUR", "ECHO", "FANTOME", "CHAINE", "PIEGE", "GLACE"],
+      "opposes_explicites": ["RASSURE", "SECURISE", "CONFIANT", "STABLE", "SOLIDE", "MAITRISE", "LIBRE", "ENTIER"],
+      "opposes_implicites": ["PHARE", "RACINE", "REFUGE", "BOUSSOLE", "PONT", "CLE", "HORIZON"]
+    }
+  },
+  "regle_tirage": {
+    "mots_par_dimension_par_session": 5,
+    "mots_associes_par_dimension": 3,
+    "mots_opposes_par_dimension": 2,
+    "total_mots_par_session": 20
+  }
+}

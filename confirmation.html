@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Test terminé{% endblock %}
+{% block content %}
+  <div class="confirm-box">
+    <div class="confirm-check">✓</div>
+    <h3>Test terminé — merci</h3>
+    <p>Aucun résultat individuel ne vous est communiqué. Conformément au protocole, seule votre météo du moment est transmise à votre encadrant (N+1).</p>
+    <a class="btn-primary" href="{{ url_for('accueil') }}" style="max-width:280px;margin:0 auto 10px;text-decoration:none;">Revenir à l'accueil</a>
+  </div>
+{% endblock %}

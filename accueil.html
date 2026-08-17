@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Un instant Sentinelle{% endblock %}
+{% block content %}
+  <div class="hero">
+    <h1>Un instant Sentinelle</h1>
+    <p>Un test court pour prendre votre météo intérieure.</p>
+  </div>
+
+  <div class="cards">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 15c1 1.2 2.4 2 4 2s3-.8 4-2"/></svg>
+          <span>Comment ça marche ?</span>
+        </div>
+        <div class="flip-back"><p>Vous associez des mots<br><strong>à « MOI » ou « LES AUTRES »</strong>,<br>le plus vite possible,<br>de manière spontanée.</p></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Combien de temps ?</span>
+        </div>
+        <div class="flip-back"><p><strong>20 mots au total</strong>, tirés au hasard.<br>Comptez environ <strong>2 minutes</strong>.<br>Aucune bonne ou mauvaise réponse.</p></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+          <span>Qui voit mon résultat ?</span>
+        </div>
+        <div class="flip-back"><p>Vous ne recevez<br><strong>aucun résultat individuel.</strong><br>Seule votre <strong>météo du moment</strong><br>est transmise à votre N+1.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="btn-primary" href="{{ url_for('test') }}" style="text-decoration:none; text-align:center;">Commencer le test</a>
+{% endblock %}

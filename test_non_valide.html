@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Passation non interprétable{% endblock %}
+{% block content %}
+  <div class="confirm-box">
+    <div class="confirm-check" style="background:var(--bleu-tres-pale);color:var(--amb);">!</div>
+    <h3>Vos réponses n'ont pas pu être interprétées</h3>
+    <p>Le test repose sur la rapidité et la variation naturelle de vos réponses d'un mot à l'autre. Ici, les réponses données ne permettent pas de calculer une météo fiable (par exemple : une seule touche utilisée pour tous les mots, ou des temps de réponse trop uniformes).</p>
+    <p>Aucune donnée n'a été transmise à votre N+1 pour cette tentative. Merci de recommencer en lisant chaque mot avant de répondre.</p>
+    <a class="btn-primary" href="{{ url_for('test') }}" style="max-width:280px;margin:0 auto 10px;text-decoration:none;">Recommencer le test</a>
+  </div>
+{% endblock %}

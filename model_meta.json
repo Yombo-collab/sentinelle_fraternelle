@@ -1,0 +1,19 @@
+{
+  "modele_retenu": "Régression logistique (réentraînée automatiquement — voir README, Dépannage)",
+  "features": [
+    "score_anxiete_hypervigilance",
+    "score_epuisement_emoussement",
+    "score_sommeil_alteration",
+    "score_signal_tspt_global",
+    "temps_reponse_moyen_ms"
+  ],
+  "labels": [
+    "Ensoleille",
+    "Voile",
+    "Nuageux",
+    "Orageux",
+    "Tempetueux"
+  ],
+  "seuil_alerte_tempetueux": 0.22,
+  "classe_a_seuil_ajuste": "Tempetueux"
+}
